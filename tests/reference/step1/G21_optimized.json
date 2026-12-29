@@ -1,0 +1,7 @@
+{
+"run": "G21",
+"variant": "optimized",
+"commands": ["<PROGRAM> profile --pv 57 --k 13 --t 3 --parent <IN>/seed_57_13.txt --out <OUT>/profile.csv --top 3 --nodes 2000 --seed 1"],
+"output": {"pairs":6820,"ruled_out_by_capacity":5869,"best_greedy_misses":0,"solved":3,"proven":3,"best_exact_misses":0,"min_alternatives":3},
+"files": {"profile.csv":"4bfff57538c428cb74e3e19b79dff9ae7aa25afa453f2cdaa8a6144ed5c21883","profile.csv.cover.txt":"2118a76ec9b24507f26c84b282de251b1fb4b7fc0508a38bcf891b0547a87eea"}
+}

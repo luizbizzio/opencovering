@@ -1,0 +1,108 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Luiz Bizzio
+# Additional attribution term under GPLv3 section 7(b): see NOTICE.md.
+# Short functional tests on Windows and Linux, and a comparison of the fixed runs of all systems.
+# Runs on a push and on a pull request. No timing tests, no secrets, read-only rights. Actions pinned by commit hash. Keep the minutes low.
+name: tests
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["src/**", "cmake/**", "CMakeLists.txt", "tests/**", "tools/**", "starts/**", ".github/workflows/tests.yml"]
+  pull_request:      # never pull_request_target: a pull request runs with read-only rights and no secrets
+    paths: ["src/**", "cmake/**", "CMakeLists.txt", "tests/**", "tools/**", "starts/**", ".github/workflows/tests.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Computer
+        shell: pwsh
+        run: |
+          (Get-CimInstance Win32_Processor).Name
+          (Get-CimInstance Win32_OperatingSystem).Caption + " " + (Get-CimInstance Win32_OperatingSystem).Version
+          "logical processors: $env:NUMBER_OF_PROCESSORS"
+      - name: Build, both variants (MSVC, runtime linked in)
+        shell: pwsh
+        run: |
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath
+          $b = Join-Path $env:RUNNER_TEMP "build"
+          cmd /c "call `"$vs\VC\Auxiliary\Build\vcvars64.bat`" >nul && cmake -S . -B `"$b`" -G `"NMake Makefiles`" -DCMAKE_BUILD_TYPE=Release && cmake --build `"$b`""
+          if ($LASTEXITCODE) { exit 1 }
+          cmd /c "call `"$vs\VC\Auxiliary\Build\vcvars64.bat`" >nul && dumpbin /nologo /dependents `"$b\opencovering_fast.exe`""
+      - name: Portable tests (fixed runs, self-test, resume, damaged files, lock, verifiers, README example)
+        shell: pwsh
+        run: python -I -B tests/portable/portable_tests.py --build "$env:RUNNER_TEMP\build" --work "$env:RUNNER_TEMP\work" --go
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9   # v7.0.2
+        if: always()
+        with:
+          name: fixed-runs-windows
+          path: ${{ runner.temp }}/work/fixed_runs_found.json
+          retention-days: 7
+
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [g++, clang++]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Computer
+        run: |
+          grep -m1 "model name" /proc/cpuinfo
+          . /etc/os-release && echo "$PRETTY_NAME, kernel $(uname -r), glibc $(ldd --version | head -1 | awk '{print $NF}')"
+          echo "logical processors: $(nproc)"
+          ${{ matrix.compiler }} --version | head -1
+      - name: Tools
+        run: ninja --version || (sudo apt-get update -qq && sudo apt-get install -y -qq ninja-build)
+      - name: Build, both variants (libstdc++ and libgcc linked in, x86-64-v3)
+        run: |
+          cmake -S . -B "$RUNNER_TEMP/build" -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER=${{ matrix.compiler }}
+          cmake --build "$RUNNER_TEMP/build"
+          file "$RUNNER_TEMP/build/opencovering_fast"
+      - name: Portable tests (fixed runs, self-test, resume, damaged files, lock, verifiers, README example, screen)
+        run: python3 -I -B tests/portable/portable_tests.py --build "$RUNNER_TEMP/build" --work "$RUNNER_TEMP/work" --go
+      - name: Driver, scope e (references made on Windows)
+        env:
+          OPENCOVERING_TEST_COMPILER: ${{ matrix.compiler }}
+        run: |
+          D="$RUNNER_TEMP/driver"
+          python3 -I -B tests/regression/run_tests.py --work "$D" --part prepare --stage s3 --scope e --go
+          for part in check e verify report; do python3 -I -B tests/regression/run_tests.py --work "$D" --part $part --go || exit 1; done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9   # v7.0.2
+        if: always()
+        with:
+          name: fixed-runs-linux-${{ matrix.compiler == 'g++' && 'gcc' || 'clang' }}
+          path: ${{ runner.temp }}/work/fixed_runs_found.json
+          retention-days: 7
+
+  compare:
+    needs: [windows, linux]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333   # v8.0.2
+        with:
+          path: found
+      - name: Windows against Linux
+        run: python3 -I -B tests/portable/compare_systems.py found/fixed-runs-windows/fixed_runs_found.json found/fixed-runs-linux-gcc/fixed_runs_found.json found/fixed-runs-linux-clang/fixed_runs_found.json

@@ -1,0 +1,37 @@
+commit	place	field	kind	runs	meaning
+2a	error	-	new event	none	An error after the options were read. It may not occur in a run of set E or G
+2a	error	utc	new field	none	Time of the error
+2a	error	wall	new field	none	Seconds since the start of the search
+2a	error	stage	new field	none	start: before the search. search: in a worker
+2a	error	worker	new field	none	Number of the worker, or null
+2a	error	step	new field	none	Step of the worker, or null
+2a	error	message	new field	none	Text of the error
+2a	selftest	-	new folder name	S1	The two folders of the self-test stand in a folder of its own: covsearch_selftest_<process>_<number>
+2b	start	schema_version	new field	all	Version of the list of log fields
+2b	start	program	new field	all	Name of the program
+2b	start	version	new field	all	Version of the program
+2b	start	build_variant	new field	all	plain or optimized
+2b	start	commit	new field	all	Commit of the sources, or unknown
+2b	start	commit_state	new field	all	clean, modified or unknown
+2b	start	source_tree_hash	new field	all	SHA-256 of the list of source and build files
+2b	start	executable_sha256	new field	all	SHA-256 of the program file
+2b	start	compiler	new field	all	Name and version of the compiler
+2b	start	compiler_options	new field	all	Options and definitions of the build
+2b	start	input_files	new field	all	Option, path, size and SHA-256 of each file read
+2b	result	build_variant	new field	all	The variant beside the fingerprints
+2c	start	options	new field	all	Every option with its effective value
+2c	start	options_given	new field	all	Names of the options in the command
+2c	start	weight_rule_per_worker	new field	all	Effective weight rule of each worker
+2c	stop	requested_steps	new field	all	Step limit of a worker, or null
+2c	stop	stop_reason	new field	all	target, steps, time, signal, other_worker or error
+2c	result	requested_steps	new field	all	Step limit of a worker, or null
+2c	result	executed_steps_per_worker	new field	all	Steps really made
+2c	result	stop_reason	new field	all	Common reason of the workers, or mixed
+2c	result	stop_reason_per_worker	new field	all	Reason of each worker
+2d	start	session_fields	new field	all	Names of the fields that count only the present session
+2d	result	mean_uncovered	changed value	X2,X3,G15	Annealing: a measured mean instead of 0
+2d	result	mean_uncovered_rule	new field	all	When a sample is taken
+2d	result	mean_uncovered_samples	new field	all	Number of samples of all workers
+2d	result	mean_uncovered_status	new field	all	ok, no_samples or session_only
+2d	result	mean_uncovered_per_worker	new field	all	Mean of each worker, or null
+2d	result	mean_uncovered_samples_per_worker	new field	all	Number of samples of each worker

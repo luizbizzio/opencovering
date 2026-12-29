@@ -1,0 +1,7 @@
+commit	place	field	kind	runs	meaning
+6b	error	-	known event	none	A thread cannot be made: one event with stage search and the worker. The event itself exists since 2a. It may not occur in a run of the driver
+6c	trace_file	step	changed meaning	G12	The step at which the session begins, no longer the step of the first line. Not compared
+6c	trace_file	-	changed place	G12	All events come directly after `start`, no longer at the first line of each file. The content of the files must stay equal
+6c	run folder	trace_<n>.csv	new content	none	A worker that ends before its first line has a file with the names of the columns only. No run of the driver does this
+6c	--trace	-	refusal	none	If a trace file cannot be made, the run is refused before the search, exit code 1
+6d	U4_6	state	changed value	none	ASTRA-N1-01 is not shown any more: known_defects.tsv. All searches of the driver stay equal, also X5, G01 and G02, which use the function

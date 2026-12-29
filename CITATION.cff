@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use OpenCovering, or publish a covering found with it, please cite it as below."
+title: "OpenCovering: a search program for covering designs"
+type: software
+authors:
+  - family-names: "Bizzio"
+    given-names: "Luiz"
+    affiliation: "Independent Researcher"
+    orcid: "https://orcid.org/0009-0007-3653-0926"
+repository-code: "https://github.com/luizbizzio/opencovering"
+url: "https://github.com/luizbizzio/opencovering"
+license: GPL-3.0-or-later
+# To add on the day of the release, and only then: version, date-released, doi.
+keywords:
+  - covering design
+  - covering number
+  - local search
+  - combinatorial optimization
+abstract: >-
+  OpenCovering is a search program for small covering designs C(v,k,t) with t = 2 or t = 3, for Windows and Linux. It uses weighted
+  local search, with simulated annealing as an alternative, on the processor. The search follows ideas of wls2 by W. van Staden; no code of wls2 is used. Every covering that it
+  finds can be checked with the separate verifiers in the repository. A covering proves an upper bound only. Parts of the program
+  were written with AI tools, under the direction of the author; see ATTRIBUTION.md.
+references:
+  - type: software
+    title: "covering-design-records (wls2)"
+    authors:
+      - family-names: "van Staden"
+        given-names: "Wynand"
+    repository-code: "https://github.com/WynandVStaden/covering-design-records"
+    license: MIT

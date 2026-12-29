@@ -1,0 +1,4 @@
+commit	place	field	kind	runs	meaning
+s1	start	options	added option	all	screen in the record of the options (version 0.2.0, docs/TERMINAL_SCREEN.md). It may differ in a resume and is not in the checkpoint
+s3	cover	blocks_distinct	new field	all	Distinct blocks of the covering of the event; size counts the blocks of the state, which may hold one twice (review of 1.0.0, S13)
+s3	cover	file	new field	all	Name of the file written for this covering, or null if another worker had written one of this size before (review of 1.0.0, S13)

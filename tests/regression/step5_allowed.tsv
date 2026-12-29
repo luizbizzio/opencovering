@@ -1,0 +1,15 @@
+commit	place	field	kind	runs	meaning
+5a	trace_file	-	new event	G12	A worker made its trace file, with its first line. No effect on moves. Left out of the comparison after its fields and its file are examined
+5a	trace_file	utc	new field	G12	Time of the event
+5a	trace_file	wall	new field	G12	Seconds since the start of the search
+5a	trace_file	worker	new field	G12	Number of the worker
+5a	trace_file	step	new field	G12	Step of the first line
+5a	trace_file	session	new field	G12	Number of the session
+5a	trace_file	file	new field	G12	Name of the file. Every trace file of the folder must be named by exactly one event. In a first session the name is trace_<n>.csv, as before
+5a	run folder	trace_<n>_s<session>.csv	new file	none	Trace of a session after a resume. Also ..._2.csv and so on if a name is taken. No run of the driver has a trace and a resume
+5b	cover_at_stop	-	new event	none	The search ended with a complete covering that was not reported. It may not occur in a run of set E or G: they end at their limit or target
+5b	cover_at_stop	blocks,file	new field	none	Different blocks of the covering, and the name of its file, or null if a covering that is not larger was already reported. The other fields are those of the event cover
+5b	new start	-	refusal	none	A new start in a folder with log.jsonl is refused. Every run of the driver has its own new folder
+5c	cover	-	removed event	C1	In the records of N3 and of stage 6, workers 1 and 3 of C1 repeat their last event at the beginning of the second session. These two events must be missing now, and nothing else
+5c	cover_file_restored	-	new event	none	The file of the smallest covering was missing at a resume and is written again
+5c	cover_file_restored	utc,wall,worker,step,blocks,file	new field	none	Worker whose covering it is, its number of blocks, and the name of the file

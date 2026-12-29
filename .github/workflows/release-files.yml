@@ -1,0 +1,173 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Luiz Bizzio
+# Additional attribution term under GPLv3 section 7(b): see NOTICE.md.
+# Builds the files of a release: a zip for Windows and a tar.gz for Linux, with SHA-256 sums. Only as test artifacts of the run,
+# kept 7 days. This workflow makes no release, no tag and no package. No secrets, read-only rights, actions pinned by commit hash.
+# Linux: built on the oldest runner of GitHub that is still supported, with glibc as a shared library of the system and libstdc++ and
+# libgcc linked in (review of 1.0.0, B3); then the unpacked files are tested on that system and on newer ones.
+name: release-files
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/release-files.yml", "src/**", "cmake/**", "CMakeLists.txt", "tests/verification/**", "tests/data/seed_57_13.txt",
+            "tools/report.py", "LICENSE", "LICENSES/**", "NOTICE.md", "ATTRIBUTION.md", "README.md", "CHANGELOG.md", "CITATION.cff"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-files-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build and pack (MSVC, runtime linked in)
+        shell: pwsh
+        run: |
+          $version = [regex]::Match((Get-Content src/identity.hpp -Raw), 'VERSION = "([^"]+)"').Groups[1].Value
+          $name = "opencovering-$version-windows-x86_64"
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath
+          $b = Join-Path $env:RUNNER_TEMP "build"
+          cmd /c "call `"$vs\VC\Auxiliary\Build\vcvars64.bat`" >nul && cmake -S . -B `"$b`" -G `"NMake Makefiles`" -DCMAKE_BUILD_TYPE=Release && cmake --build `"$b`""
+          if ($LASTEXITCODE) { exit 1 }
+          $d = Join-Path $env:RUNNER_TEMP "pack\$name"
+          New-Item -ItemType Directory -Force "$d\verification", "$d\data", "$d\tools" | Out-Null
+          Copy-Item "$b\opencovering.exe", "$b\opencovering_fast.exe", LICENSE, NOTICE.md, ATTRIBUTION.md, README.md, CHANGELOG.md, CITATION.cff $d
+          Copy-Item -Recurse LICENSES "$d\LICENSES"
+          Copy-Item tests\verification\*.py "$d\verification"
+          Copy-Item tools\report.py "$d\tools"
+          Copy-Item tests\data\seed_57_13.txt "$d\data"
+          @(
+            "seed_57_13.txt: a covering C(57,13,3) with 155 blocks by Luiz Bizzio, unchanged. First published in covering-designs as",
+            "seeds/v1.1/seed_57_13.txt, https://github.com/luizbizzio/covering-designs/blob/v1.3.0/seeds/v1.1/seed_57_13.txt, under the",
+            "Creative Commons Attribution 4.0 International licence (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/.",
+            "The licence text is LICENSES/CC-BY-4.0.txt. In the repository of OpenCovering this file is tests/data/seed_57_13.txt;",
+            "NOTICE.md lists all files under other terms."
+          ) | Out-File -Encoding ascii "$d\data\NOTICE.txt"
+          & "$d\opencovering_fast.exe" help | Select-Object -First 1
+          $o = Join-Path $env:RUNNER_TEMP "out"
+          New-Item -ItemType Directory -Force $o | Out-Null
+          Compress-Archive -Path $d -DestinationPath "$o\$name.zip"
+          $h = (Get-FileHash "$o\$name.zip" -Algorithm SHA256).Hash.ToLower()
+          "$h  $name.zip" | Out-File -Encoding ascii "$o\$name.zip.sha256"
+          Get-Content "$o\$name.zip.sha256"
+      - name: The packed files on a clean folder (examples, verifiers, reports of a weighted and an annealing run)
+        shell: pwsh
+        run: |
+          $o = Join-Path $env:RUNNER_TEMP "out"; $x = Join-Path $env:RUNNER_TEMP "unpacked"
+          Expand-Archive (Get-ChildItem "$o\*.zip").FullName $x
+          $p = (Get-ChildItem -Recurse $x -Filter opencovering_fast.exe).FullName
+          Set-Location (Split-Path $p)
+          .\opencovering_fast.exe search --v 13 --k 4 --t 2 --target 13 --lowest-target 13 --init random --start 16 --max-steps 40000 --seed 77 --threads 1 --dir c13 --screen plain | Out-Null
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          python -I -B verification\verify.py 13 4 2 c13\cover_13_4_2_13.txt --blocks 13
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          python -I -B verification\check_t2.py 13 4 c13\cover_13_4_2_13.txt
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          .\opencovering_fast.exe search --v 57 --k 13 --t 3 --child data\seed_57_13.txt --target 136 --lowest-target 136 --seconds 120 --threads 2 --seed 1 --dir run2 --screen plain | Out-Null
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          python -I -B verification\verify.py 57 13 3 run2\cover_57_13_3_136.txt --blocks 136
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          python -I -B verification\check_pairs.py 57 13 run2\cover_57_13_3_136.txt
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          .\opencovering_fast.exe search --v 13 --k 4 --t 2 --target 13 --lowest-target 13 --init random --start 16 --algo sa --max-steps 300000 --seed 3 --threads 2 --dir sa --screen plain | Out-Null
+          if ($LASTEXITCODE -gt 3) { exit 1 }
+          foreach ($r in "c13", "run2", "sa") {
+            python -I -B tools\report.py $r --out "$r.md"
+            if ($LASTEXITCODE -ne 0) { exit 1 }
+            python -I -B tools\report.py $r --html --out "$r.html"
+            if ($LASTEXITCODE -ne 0) { exit 1 }
+          }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9   # v7.0.2
+        with:
+          name: release-files-windows
+          path: ${{ runner.temp }}/out/
+          retention-days: 7
+
+  linux:
+    runs-on: ubuntu-22.04      # the oldest runner still supported (until 17 April 2027); the files need a glibc at least as new as its own
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build and pack (GCC, glibc shared, libstdc++ and libgcc linked in, x86-64-v3)
+        run: |
+          ninja --version || (sudo apt-get update -qq && sudo apt-get install -y -qq ninja-build)
+          cxx=$(command -v g++-12 || command -v g++); $cxx --version | head -1
+          . /etc/os-release && echo "$PRETTY_NAME, glibc $(ldd --version | head -1 | awk '{print $NF}')"
+          version=$(sed -n 's/.*VERSION = "\([^"]*\)".*/\1/p' src/identity.hpp | head -1)
+          name="opencovering-$version-linux-x86_64"
+          b="$RUNNER_TEMP/build"; d="$RUNNER_TEMP/pack/$name"; o="$RUNNER_TEMP/out"
+          cmake -S . -B "$b" -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER="$cxx"
+          cmake --build "$b"
+          for p in "$b/opencovering" "$b/opencovering_fast"; do
+            file "$p"
+            needed=$(readelf -d "$p" | sed -n 's/.*Shared library: \[\(.*\)\]/\1/p' | sort | tr '\n' ' '); echo "needed: $needed"
+            case "$needed" in *libstdc++*|*libgcc_s*) echo "libstdc++ or libgcc is not linked in"; exit 1;; esac
+            echo "newest glibc symbol: $(objdump -T "$p" | grep -o 'GLIBC_[0-9.]*' | sort -uV | tail -1)"
+          done
+          mkdir -p "$d/verification" "$d/data" "$d/tools" "$o"
+          cp "$b/opencovering" "$b/opencovering_fast" LICENSE NOTICE.md ATTRIBUTION.md README.md CHANGELOG.md CITATION.cff "$d/"
+          cp -r LICENSES "$d/LICENSES"
+          cp tests/verification/*.py "$d/verification/"
+          cp tools/report.py "$d/tools/"
+          cp tests/data/seed_57_13.txt "$d/data/"
+          printf '%s\n' \
+            'seed_57_13.txt: a covering C(57,13,3) with 155 blocks by Luiz Bizzio, unchanged. First published in covering-designs as' \
+            'seeds/v1.1/seed_57_13.txt, https://github.com/luizbizzio/covering-designs/blob/v1.3.0/seeds/v1.1/seed_57_13.txt, under the' \
+            'Creative Commons Attribution 4.0 International licence (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/.' \
+            'The licence text is LICENSES/CC-BY-4.0.txt. In the repository of OpenCovering this file is tests/data/seed_57_13.txt;' \
+            'NOTICE.md lists all files under other terms.' > "$d/data/NOTICE.txt"
+          "$d/opencovering_fast" help | head -1
+          tar -C "$RUNNER_TEMP/pack" --owner=0 --group=0 --numeric-owner -czf "$o/$name.tar.gz" "$name"
+          (cd "$o" && sha256sum "$name.tar.gz" > "$name.tar.gz.sha256" && cat "$name.tar.gz.sha256")
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9   # v7.0.2
+        with:
+          name: release-files-linux
+          path: ${{ runner.temp }}/out/
+          retention-days: 7
+
+  linux-systems:
+    needs: linux
+    strategy:
+      fail-fast: false
+      matrix:
+        system: [ubuntu-22.04, ubuntu-24.04, ubuntu-26.04]
+    runs-on: ${{ matrix.system }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333   # v8.0.2
+        with:
+          name: release-files-linux
+          path: out
+      - name: The unpacked files (examples, verifiers, the commands that the program prints, reports of a weighted and an annealing run)
+        run: |
+          . /etc/os-release && echo "$PRETTY_NAME, glibc $(ldd --version | head -1 | awk '{print $NF}')"
+          (cd out && sha256sum -c ./*.sha256)
+          x="$RUNNER_TEMP/unpacked"; mkdir -p "$x"
+          tar -C "$x" -xzf out/*.tar.gz
+          cd "$(dirname "$(find "$x" -name opencovering_fast -type f)")"
+          ./opencovering_fast search --v 13 --k 4 --t 2 --target 13 --lowest-target 13 --init random --start 16 --max-steps 40000 --seed 77 --threads 1 --dir c13 --screen plain > /dev/null
+          python3 -I -B verification/verify.py 13 4 2 c13/cover_13_4_2_13.txt --blocks 13
+          python3 -I -B verification/check_t2.py 13 4 c13/cover_13_4_2_13.txt
+          ./opencovering_fast search --v 57 --k 13 --t 3 --child data/seed_57_13.txt --target 136 --lowest-target 136 --seconds 120 --threads 2 --seed 1 --dir run2 --screen plain > /dev/null
+          python3 -I -B verification/verify.py 57 13 3 run2/cover_57_13_3_136.txt --blocks 136
+          python3 -I -B verification/check_pairs.py 57 13 run2/cover_57_13_3_136.txt
+          # on a terminal the program prints how to check the covering; these commands must work as printed
+          script -qec "./opencovering_fast search --v 13 --k 4 --t 2 --target 13 --lowest-target 13 --init random --start 16 --max-steps 40000 --seed 77 --threads 1 --dir shown --screen plain" /dev/null | tr -d '\r' > shown.txt
+          grep -E '^(check it|          ) +python3 -I -B ' shown.txt | sed 's/^check it//' > printed.sh
+          cat printed.sh
+          [ "$(wc -l < printed.sh)" = 2 ] || exit 1
+          grep -q "$PWD/verification/verify.py" printed.sh || exit 1
+          bash -e printed.sh
+          ./opencovering_fast search --v 13 --k 4 --t 2 --target 13 --lowest-target 13 --init random --start 16 --algo sa --max-steps 300000 --seed 3 --threads 2 --dir sa --screen plain > /dev/null || [ $? = 3 ]
+          for r in c13 run2 sa; do python3 -I -B tools/report.py "$r" --out "$r.md"; python3 -I -B tools/report.py "$r" --html --out "$r.html"; done

@@ -1,0 +1,6 @@
+finding	label	program	state_now	sign	changes_in_step	corrected_in
+N1-13	U3	u3_rules_optimized	shown	Block ages are not 0 after a new start	7	7
+N1-13	U3	u3_rules_plain	shown	Block ages are not 0 after a new start	7	7
+ASTRA-N1-01	U4_6	u4_deletion_checked	shown	The checked library reports 'subscript out of range' and ends the program with exit code 0xC0000409, after 'start begins' and without 'start ends'. A run ended by the watchdog does not count	6	6d
+ASTRA-N1-07	U5	u5_resume_w0_optimized	shown	The file with another w0 is accepted, and at least one private count is wrong	4	4c
+ASTRA-N1-07	U5	u5_resume_w0_plain	shown	The file with another w0 is accepted. All private counts are right	4	4c

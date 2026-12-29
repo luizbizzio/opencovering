@@ -1,0 +1,15 @@
+commit	place	field	kind	runs	meaning
+3b	start	weight_rule_per_worker	null in annealing	X2,X3,G15	Annealing uses no weights. For --algo wls the field does not change
+3c	start	command	added option	all	--lowest-target with its value, at the end of the command. The rest of the command is equal to the N3 record
+3c	start	options	added option	all	lowest_target in the record of the options, and in options_given
+3c	below_lowest_target	-	new event	none	A covering below --lowest-target was found and kept. It may not occur in a run of set E or G
+3c	below_lowest_target	utc	new field	none	Time of the event
+3c	below_lowest_target	wall	new field	none	Seconds since the start of the search
+3c	below_lowest_target	worker	new field	none	Number of the worker
+3c	below_lowest_target	step	new field	none	Step of the worker
+3c	below_lowest_target	blocks	new field	none	Number of different blocks of the covering
+3c	below_lowest_target	lowest_target	new field	none	The limit
+3c	below_lowest_target	file	new field	none	Name of the file with the covering
+3c	below_lowest_target	sha256	new field	none	SHA-256 of that file
+3c	exit	-	new exit code	none	4: a covering below --lowest-target was found and kept. The stop reason has the same name as the event
+3c	profile	covering files	new file names	G21	Every covering has its own file. Before, only the last one was kept. Table and output stay equal, and the stored covering must be one of the files. Allowed by the author on 2026-12-25

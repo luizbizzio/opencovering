@@ -1,0 +1,4 @@
+commit	place	field	kind	runs	meaning
+7	G13	all fields	changed run	G13	Ages of blocks are 0 after a new start (N1-13). The events of each worker before its first restart must be equal to the record of step 1. The rest makes other moves. The new record is a second reference
+7	S1	covsearch_stage6_selftest	changed run	S1	Added AFTER the first complete run had shown the difference and stopped, and accepted by the author then. Missed before because only the commands in runs.tsv were searched for --tie-age: this part of the self-test sets the option inside main.cpp. It has new starts, so the same rule as for G13 applies. The part covsearch_stage5_selftest must stay equal to N3
+7	U3	state	changed value	none	N1-13 is not shown any more: known_defects.tsv

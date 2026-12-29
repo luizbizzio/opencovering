@@ -1,0 +1,24 @@
+commit	place	field	kind	runs	meaning
+4a	run folder	worker_<n>.ckpt.previous	new file	C1,C2,G15,G18,S1	The checkpoint before the current one, in the same format. Only after a second save. After two sessions it must be equal, byte for byte, to the checkpoint of the first session
+4a	save_problem	-	new event	none	A file could not be written under its name for 2 seconds. It may not occur in a run of set E or G
+4a	save_problem	utc	new field	none	Time of the event
+4a	save_problem	wall	new field	none	Seconds since the start of the search
+4a	save_problem	worker	new field	none	Number of the worker
+4a	save_problem	step	new field	none	Step of the worker
+4a	save_problem	file	new field	none	Name of the file that could not be written
+4a	save_problem	saved_as	new field	none	Name of the file that holds the content instead, or null if there is none
+4a	save_problem	message	new field	none	Reason
+4a	run folder	<name>.other	new file	none	Content that could not be written under its name; also .other_2 to .other_9. It may not remain after a run of set E or G
+4b	run folder	run.lock	new file	all searches	Empty file for the lock of the folder. It stays after the run. The self-test and profile have none
+4c	checkpoint	magic	format	all	The identifier of the format. Every other field of COVCKP06 is compared with the N3 record. v, k, t and seed are taken from the configuration text of the new format
+4c	checkpoint	worker,sessions,eliteHash,groupLeft,groupTemperature,uncSum,uncN,pairEvals,uncEvals,halvings	new checkpoint field	all	Only in the new format. Examined by the rules of section 1.4 of docs/CHECKPOINT_FORMAT.md and against the log. Between a resumed and an uninterrupted run all of them must be equal, without sessions
+4c	result	mean_uncovered_run	new field	all	Mean of all samples of the whole run. After a resume it must be equal to the run without a break
+4c	result	mean_uncovered_samples_run	new field	all	Number of samples of the whole run. After a resume it must be equal to the run without a break
+4c	result	mean_uncovered_per_worker_run	new field	all	The same for each worker. After a resume it must be equal to the run without a break
+4c	result	mean_uncovered_samples_per_worker_run	new field	all	The same for each worker. After a resume it must be equal to the run without a break
+4c	result	pair_evals_per_worker_run	new field	all	Counts of the gain evaluations of the whole run, in the form of pair_evals_per_worker. After a resume it must be equal to the run without a break
+4c	result	halvings_per_worker_run	new field	all	How often all weights were halved. After a resume it must be equal to the run without a break
+4d	start	step_per_worker	new field	all	Step at which each worker begins. In a new start 0, in a resume the last step of the session before
+4e	X3	end	changed end	X3	The run ends at 200,000 and not at 200,704. The run X3L, with the limit 200,704, is compared with the stored X3 instead, in every common field. X3 must be equal in both variants, and in scope full equal to the resumed run G15
+4e	G15	end of the second session	changed end	G15	The same. The first session (100,352, a whole number of groups) is compared with the record of step 1, and the whole run with X3
+4f	checkpoint	frozen,numerics	new checkpoint field	all	Format 2. The places of the frozen blocks, and the fingerprint of the numerical results of annealing. Examined by the rules of section 1.4 of docs/CHECKPOINT_FORMAT.md. Between a resumed and an uninterrupted run both must be equal. No common field, event or file changes

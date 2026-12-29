@@ -1,0 +1,361 @@
+{
+ "made": "2026-12-28 on Windows 11 (Intel Core Ultra 9 285H) with the programs of commit d802bac, MSVC 19.44.35230, by the runs of tests/portable/portable_tests.py, group same (written by Claude Opus 5.5). Equal results then also came from GCC 15.2 and Clang 21.1 on Linux and from the static builds of a0922b0.",
+ "results": {
+  "plain": {
+   "wls_t3_c8": {
+    "exit": 3,
+    "traj": [
+     "df1ea963d0970352"
+    ],
+    "steps": [
+     300000
+    ],
+    "smallest": 35,
+    "covers": {
+     "cover_18_7_3_35.txt": "cbab4697c4f7be620b563bff8c4e4adc8820fac67a7eeb0b784caad1ed4d4509",
+     "cover_18_7_3_36.txt": "619b3e607062d1c6bd961ea3f778098a3b8b489a1ab75be86a8b16f12dd6f667",
+     "cover_18_7_3_37.txt": "440efe766d73bd550a7d27f30041bc6b7fcf4ce469e78626a2eea7a96364d031",
+     "cover_18_7_3_38.txt": "f83bb4da46b5271961d28ed324bda7a663f066694abd2ea3095adad3c05a008e",
+     "cover_18_7_3_39.txt": "022562410b56fa25863fa0ccf80e358bdc289bb33cb1ca4baae97559a677f862",
+     "cover_18_7_3_40.txt": "d31ee9cf3fca46010ef5b33c33e1d78f6918a0d9ab98bfdb77641ca02c858556",
+     "cover_18_7_3_41.txt": "4e98d684719d891d7c54726a804fb3bc75710c53738e69e735611ca36edabfa0",
+     "cover_18_7_3_42.txt": "8a8ba8023998b64d491f046a2f77209b60ab82d33698f3e8e5954482d12409c3"
+    },
+    "near": {
+     "near_18_7_3_34_w0_u1.txt": "ca6efc5894b6e4169c7bcde55b54ffdafe6b836228be987351ab195adb30ea78"
+    }
+   },
+   "wls_t2": {
+    "exit": 0,
+    "traj": [
+     "2f3d6a8585fdd3e9"
+    ],
+    "steps": [
+     49
+    ],
+    "smallest": 13,
+    "covers": {
+     "cover_13_4_2_13.txt": "c362556954d602093954f83212c670f213af1cdffdb90c982db0437bc31e7883",
+     "cover_13_4_2_14.txt": "a12586344757cf7ace4bc284793618ad2a447c3d66d3e989b1c29b97c3b2ea69",
+     "cover_13_4_2_15.txt": "fab9a1600bd9e9aab10a8cbefb2bca286ba2b5ea3417d80bed8b1b3abe32cd9b",
+     "cover_13_4_2_16.txt": "c6acc5ddd7f055db139edefc4cf4c242503445625418d38bc0299a2c7a066e33"
+    },
+    "near": {}
+   },
+   "wls_child": {
+    "exit": 3,
+    "traj": [
+     "bd182f81b78301f1"
+    ],
+    "steps": [
+     200000
+    ],
+    "smallest": 137,
+    "covers": {
+     "cover_57_13_3_137.txt": "57b0e67867910d5d7963055c42a4c909f5c61edfb947944d96356e023a826eac",
+     "cover_57_13_3_138.txt": "abf1ccfb7308d8af87e7502fc35a15ae1f89e5c59d51fd026a4636615d18d8e0",
+     "cover_57_13_3_139.txt": "10d80418dc05076be78b4b6e9b9ee6d6293ef987880fefb6d50c150572a825c2",
+     "cover_57_13_3_140.txt": "9000ecaa2fd54f982d536e879322a36da2d0f44237fe91d4ffe0813a501de63b",
+     "cover_57_13_3_141.txt": "f2a858173b93622df4d471e3827e66ac8d3abf8b3d5cd41522b8e18beb8cc7cf",
+     "cover_57_13_3_142.txt": "8a5c9ff2fddfa2d213a73cf4475f431c6aac8da426aa5df9065fa36a3c5a9a39",
+     "cover_57_13_3_143.txt": "bb79f343f2919dfac3f6c8bdc3bcb19e790a70cd69c92200bfef879947ebf46c",
+     "cover_57_13_3_144.txt": "04dc8b0e4b9923fc6cebf632feb1a4487a319fa28a9e1a1698cee99bfbb1f5ba",
+     "cover_57_13_3_145.txt": "a30eebefca853141026b568f2e7393f07601a1ba816e98ba6802957059a48ae0",
+     "cover_57_13_3_146.txt": "ca947f530ac2ed4f739a70f8a08dc527a31a1e36cea5c3cda9f62e0e9ac5ee1b",
+     "cover_57_13_3_147.txt": "4a7a0e70c44bf6e6aac6d09480d140fbebd23cbf9c56fc2dbc0345c6b2ce7ea7",
+     "cover_57_13_3_148.txt": "228b1cfc5e3bf7789ea2d78df4bc24eb777a142fc745a43c90818e648d5c6c0f",
+     "cover_57_13_3_149.txt": "b22b26daa6ebb9b7fe043218ad3c64eba64defd94be62b35b1b8d58c5325227c",
+     "cover_57_13_3_150.txt": "e15dc6bb186ec2cd5b0cece42c9fe450c70b80be000568e20937597d3377a303",
+     "cover_57_13_3_151.txt": "ca2b04f23934a198cb39fea4630a3f589b56412a70e6af95ef0a118d8fe0a39d",
+     "cover_57_13_3_152.txt": "b3f38b059c45e3186e552e1781fdfbaab4ca3a04c6fc39f85d676003c3b40e8a",
+     "cover_57_13_3_153.txt": "9faa9952d9eb5610679f880de37b6b0378e991c49cf886fbe3b6c20cbf9b3829",
+     "cover_57_13_3_154.txt": "1fdc60d6002da78cd25de3d179f4263b14e4d38264065543717250ac1c5e72c7"
+    },
+    "near": {
+     "near_57_13_3_136_w0_u2.txt": "f792c87ce8e47876c4e4b853955037a9910b096fc747992d036590ae2f5e242d"
+    }
+   },
+   "wls_nw": {
+    "exit": 3,
+    "traj": [
+     "745ab25b7135a089"
+    ],
+    "steps": [
+     200000
+    ],
+    "smallest": 33,
+    "covers": {
+     "cover_18_7_3_33.txt": "b2642ee81093f57cf328b4f898369e11d108655b9dcdaed72be3dc7ce75d147e",
+     "cover_18_7_3_34.txt": "767264e4c21165e53d04a0b6d558c8d08afc91fca044f1ba1a7aebd40047ccba",
+     "cover_18_7_3_35.txt": "b41f1b2d45bec7e7a03e0b8ea0bbc56941926fb18ccf1e432649f7ed2bfcc133",
+     "cover_18_7_3_36.txt": "1f637055c699bf395c160bcf7e0546942ab00ae4b4c685faddeaaadef4b696b7",
+     "cover_18_7_3_37.txt": "94979126746274b036de7b6e207bafdf8d2ec7831ebdfa17d577b08e5744c492",
+     "cover_18_7_3_38.txt": "fc7579f1256e17c1bf59dec058d952f22b342b23f1ddce00681ad6532052c1ea",
+     "cover_18_7_3_39.txt": "7b00e9ff12cc2125a7650df693dc58060dbd894c251a583eb6f99d1f76e8189d",
+     "cover_18_7_3_40.txt": "82f141875005a7c002e4223cb326ad06dd4092824983fde78bf1b9a79518dc4a",
+     "cover_18_7_3_41.txt": "2717614bb2ba9f4b11b4054089a7fd8bdeca29fb274928d0bb85593fa975f58a",
+     "cover_18_7_3_42.txt": "e464f3f757d77eb128c33a5e59b9644a2f8058c6b4f3adc5da23c3e95e9ac17c"
+    },
+    "near": {
+     "near_18_7_3_32_w0_u2.txt": "13199b7aca1d60c06c3cb1babf4177b66f1268635ca792353f4b569d072bbe68"
+    }
+   },
+   "wls_u0": {
+    "exit": 3,
+    "traj": [
+     "137aebaf279b150b"
+    ],
+    "steps": [
+     200000
+    ],
+    "smallest": 33,
+    "covers": {
+     "cover_18_7_3_33.txt": "e2c9ee938af3e65a55383b97bcca6e50d4e70828a2da20ce955fc61b0cdd6363",
+     "cover_18_7_3_34.txt": "5aa3066cbba6bf66ed63f388ddf184bc64072a026064bf05d20f981b4973bd17",
+     "cover_18_7_3_35.txt": "2c0cf4f602d83ce31556ab1c2b601590865bec31c341ce462c4f26ef2da126ed",
+     "cover_18_7_3_36.txt": "1506e8f64bc6fa4a079d1eff68ecba653e5330ea649eb6c819c916301cb521dd",
+     "cover_18_7_3_37.txt": "fb60f51beabe89c1b63fb0cdd814424717237a4d052bc3a2f99949932ef039ae",
+     "cover_18_7_3_38.txt": "998e48649210d8cefbe14146fe0825655d286a88f78fc77d07d0bbe291b078d2",
+     "cover_18_7_3_39.txt": "aade20bca500e3cebdd7451f7a8396246380f65763bb61aad63043a4b02955e0",
+     "cover_18_7_3_40.txt": "fb64ea147a2f27f84053336ce55803d5226166a66500c8b107790a55288944b9",
+     "cover_18_7_3_41.txt": "757d3922e0d24394488f7dc33498beb2da200e69ae2c46f0ac3813e6f3ee22e2",
+     "cover_18_7_3_42.txt": "999bf2da1ec5931f31993c2aac728a3369d3dbe3340f8876f25487804aa87efd"
+    },
+    "near": {
+     "near_18_7_3_32_w0_u2.txt": "022446d6169728635120b19921b265b1ab83806c5fa11492411d352d547bd7b0"
+    }
+   },
+   "wls_forget": {
+    "exit": 3,
+    "traj": [
+     "c265b1a2af456325"
+    ],
+    "steps": [
+     200000
+    ],
+    "smallest": 33,
+    "covers": {
+     "cover_18_7_3_33.txt": "379be5dc9117660091f185c3f79184ac96a9ed92651f9c9208f8006a434ca161",
+     "cover_18_7_3_34.txt": "7f4432aff930647d3da0f6446632f91e991f8e431eb4b58463c0f663658d5284",
+     "cover_18_7_3_35.txt": "a0edd1e50c75105095b20c1d6654e13592c7d5b09793c7894eff4baf56c5288c",
+     "cover_18_7_3_36.txt": "395f42d021691906da60315b0219906f642aea3be91591e1c0cac4034f94a545",
+     "cover_18_7_3_37.txt": "c8552370b25c9e701b54055043a646b5c586d8149672ef0ae9cf84fdf5fb1caa",
+     "cover_18_7_3_38.txt": "14879283d3c444528c4c38ddfacb1f0f66a1373c0a64c96947f86178274ed453",
+     "cover_18_7_3_39.txt": "1e7f0537033ebe547365af882309c80f0e2ecb32055684c46909e5d38a9a6c68",
+     "cover_18_7_3_40.txt": "11f7f46a886c94fd2492f88bcce6fc1e617125ef2a98dc1c8aaad8871b180ca3",
+     "cover_18_7_3_41.txt": "f68ffe58226e3db6618a0963c0e0e141ecbd97d99d86a4d4f59ddcfcd23d3842",
+     "cover_18_7_3_42.txt": "952317befea5c480006b7807b00349b1156f1774d1642d587b689ddfd17fe24b"
+    },
+    "near": {
+     "near_18_7_3_32_w0_u6.txt": "b5b45017aa9af250c5486b0e459217dcfd258116a8b989d7eaf16f8addc041dd"
+    }
+   },
+   "sa_t3": {
+    "exit": 3,
+    "traj": [
+     "e754710a3b6dccd9"
+    ],
+    "steps": [
+     300000
+    ],
+    "smallest": 0,
+    "covers": {},
+    "near": {
+     "near_18_7_3_42_w0_u12.txt": "d4ab6c5ca7219b4ebbedd187e33045c7dc902f514dbdd4ce12c4af66494b0f42"
+    }
+   },
+   "sa_t2": {
+    "exit": 3,
+    "traj": [
+     "c3979a2478827b78"
+    ],
+    "steps": [
+     100000
+    ],
+    "smallest": 0,
+    "covers": {},
+    "near": {
+     "near_13_4_2_16_w0_u3.txt": "7abc110ff5f6539f5dd031483ff2207b3ee1712392e5d7f9f04efd82e4c49c83"
+    }
+   }
+  },
+  "optimized": {
+   "wls_t3_c8": {
+    "exit": 3,
+    "traj": [
+     "b9e35a6f7aa49006"
+    ],
+    "steps": [
+     300000
+    ],
+    "smallest": 35,
+    "covers": {
+     "cover_18_7_3_35.txt": "cbab4697c4f7be620b563bff8c4e4adc8820fac67a7eeb0b784caad1ed4d4509",
+     "cover_18_7_3_36.txt": "619b3e607062d1c6bd961ea3f778098a3b8b489a1ab75be86a8b16f12dd6f667",
+     "cover_18_7_3_37.txt": "440efe766d73bd550a7d27f30041bc6b7fcf4ce469e78626a2eea7a96364d031",
+     "cover_18_7_3_38.txt": "f83bb4da46b5271961d28ed324bda7a663f066694abd2ea3095adad3c05a008e",
+     "cover_18_7_3_39.txt": "022562410b56fa25863fa0ccf80e358bdc289bb33cb1ca4baae97559a677f862",
+     "cover_18_7_3_40.txt": "d31ee9cf3fca46010ef5b33c33e1d78f6918a0d9ab98bfdb77641ca02c858556",
+     "cover_18_7_3_41.txt": "4e98d684719d891d7c54726a804fb3bc75710c53738e69e735611ca36edabfa0",
+     "cover_18_7_3_42.txt": "8a8ba8023998b64d491f046a2f77209b60ab82d33698f3e8e5954482d12409c3"
+    },
+    "near": {
+     "near_18_7_3_34_w0_u1.txt": "ca6efc5894b6e4169c7bcde55b54ffdafe6b836228be987351ab195adb30ea78"
+    }
+   },
+   "wls_t2": {
+    "exit": 0,
+    "traj": [
+     "94ccaf608663f160"
+    ],
+    "steps": [
+     49
+    ],
+    "smallest": 13,
+    "covers": {
+     "cover_13_4_2_13.txt": "c362556954d602093954f83212c670f213af1cdffdb90c982db0437bc31e7883",
+     "cover_13_4_2_14.txt": "a12586344757cf7ace4bc284793618ad2a447c3d66d3e989b1c29b97c3b2ea69",
+     "cover_13_4_2_15.txt": "fab9a1600bd9e9aab10a8cbefb2bca286ba2b5ea3417d80bed8b1b3abe32cd9b",
+     "cover_13_4_2_16.txt": "c6acc5ddd7f055db139edefc4cf4c242503445625418d38bc0299a2c7a066e33"
+    },
+    "near": {}
+   },
+   "wls_child": {
+    "exit": 3,
+    "traj": [
+     "6750ce239894549c"
+    ],
+    "steps": [
+     200000
+    ],
+    "smallest": 137,
+    "covers": {
+     "cover_57_13_3_137.txt": "57b0e67867910d5d7963055c42a4c909f5c61edfb947944d96356e023a826eac",
+     "cover_57_13_3_138.txt": "abf1ccfb7308d8af87e7502fc35a15ae1f89e5c59d51fd026a4636615d18d8e0",
+     "cover_57_13_3_139.txt": "10d80418dc05076be78b4b6e9b9ee6d6293ef987880fefb6d50c150572a825c2",
+     "cover_57_13_3_140.txt": "9000ecaa2fd54f982d536e879322a36da2d0f44237fe91d4ffe0813a501de63b",
+     "cover_57_13_3_141.txt": "f2a858173b93622df4d471e3827e66ac8d3abf8b3d5cd41522b8e18beb8cc7cf",
+     "cover_57_13_3_142.txt": "8a5c9ff2fddfa2d213a73cf4475f431c6aac8da426aa5df9065fa36a3c5a9a39",
+     "cover_57_13_3_143.txt": "bb79f343f2919dfac3f6c8bdc3bcb19e790a70cd69c92200bfef879947ebf46c",
+     "cover_57_13_3_144.txt": "04dc8b0e4b9923fc6cebf632feb1a4487a319fa28a9e1a1698cee99bfbb1f5ba",
+     "cover_57_13_3_145.txt": "a30eebefca853141026b568f2e7393f07601a1ba816e98ba6802957059a48ae0",
+     "cover_57_13_3_146.txt": "ca947f530ac2ed4f739a70f8a08dc527a31a1e36cea5c3cda9f62e0e9ac5ee1b",
+     "cover_57_13_3_147.txt": "4a7a0e70c44bf6e6aac6d09480d140fbebd23cbf9c56fc2dbc0345c6b2ce7ea7",
+     "cover_57_13_3_148.txt": "228b1cfc5e3bf7789ea2d78df4bc24eb777a142fc745a43c90818e648d5c6c0f",
+     "cover_57_13_3_149.txt": "b22b26daa6ebb9b7fe043218ad3c64eba64defd94be62b35b1b8d58c5325227c",
+     "cover_57_13_3_150.txt": "e15dc6bb186ec2cd5b0cece42c9fe450c70b80be000568e20937597d3377a303",
+     "cover_57_13_3_151.txt": "ca2b04f23934a198cb39fea4630a3f589b56412a70e6af95ef0a118d8fe0a39d",
+     "cover_57_13_3_152.txt": "b3f38b059c45e3186e552e1781fdfbaab4ca3a04c6fc39f85d676003c3b40e8a",
+     "cover_57_13_3_153.txt": "9faa9952d9eb5610679f880de37b6b0378e991c49cf886fbe3b6c20cbf9b3829",
+     "cover_57_13_3_154.txt": "1fdc60d6002da78cd25de3d179f4263b14e4d38264065543717250ac1c5e72c7"
+    },
+    "near": {
+     "near_57_13_3_136_w0_u2.txt": "f792c87ce8e47876c4e4b853955037a9910b096fc747992d036590ae2f5e242d"
+    }
+   },
+   "wls_nw": {
+    "exit": 3,
+    "traj": [
+     "5a6b94b7e3cdf8c2"
+    ],
+    "steps": [
+     200000
+    ],
+    "smallest": 33,
+    "covers": {
+     "cover_18_7_3_33.txt": "b2642ee81093f57cf328b4f898369e11d108655b9dcdaed72be3dc7ce75d147e",
+     "cover_18_7_3_34.txt": "767264e4c21165e53d04a0b6d558c8d08afc91fca044f1ba1a7aebd40047ccba",
+     "cover_18_7_3_35.txt": "b41f1b2d45bec7e7a03e0b8ea0bbc56941926fb18ccf1e432649f7ed2bfcc133",
+     "cover_18_7_3_36.txt": "1f637055c699bf395c160bcf7e0546942ab00ae4b4c685faddeaaadef4b696b7",
+     "cover_18_7_3_37.txt": "94979126746274b036de7b6e207bafdf8d2ec7831ebdfa17d577b08e5744c492",
+     "cover_18_7_3_38.txt": "fc7579f1256e17c1bf59dec058d952f22b342b23f1ddce00681ad6532052c1ea",
+     "cover_18_7_3_39.txt": "7b00e9ff12cc2125a7650df693dc58060dbd894c251a583eb6f99d1f76e8189d",
+     "cover_18_7_3_40.txt": "82f141875005a7c002e4223cb326ad06dd4092824983fde78bf1b9a79518dc4a",
+     "cover_18_7_3_41.txt": "2717614bb2ba9f4b11b4054089a7fd8bdeca29fb274928d0bb85593fa975f58a",
+     "cover_18_7_3_42.txt": "e464f3f757d77eb128c33a5e59b9644a2f8058c6b4f3adc5da23c3e95e9ac17c"
+    },
+    "near": {
+     "near_18_7_3_32_w0_u2.txt": "13199b7aca1d60c06c3cb1babf4177b66f1268635ca792353f4b569d072bbe68"
+    }
+   },
+   "wls_u0": {
+    "exit": 3,
+    "traj": [
+     "6333bba940de8e70"
+    ],
+    "steps": [
+     200000
+    ],
+    "smallest": 33,
+    "covers": {
+     "cover_18_7_3_33.txt": "e2c9ee938af3e65a55383b97bcca6e50d4e70828a2da20ce955fc61b0cdd6363",
+     "cover_18_7_3_34.txt": "5aa3066cbba6bf66ed63f388ddf184bc64072a026064bf05d20f981b4973bd17",
+     "cover_18_7_3_35.txt": "2c0cf4f602d83ce31556ab1c2b601590865bec31c341ce462c4f26ef2da126ed",
+     "cover_18_7_3_36.txt": "1506e8f64bc6fa4a079d1eff68ecba653e5330ea649eb6c819c916301cb521dd",
+     "cover_18_7_3_37.txt": "fb60f51beabe89c1b63fb0cdd814424717237a4d052bc3a2f99949932ef039ae",
+     "cover_18_7_3_38.txt": "998e48649210d8cefbe14146fe0825655d286a88f78fc77d07d0bbe291b078d2",
+     "cover_18_7_3_39.txt": "aade20bca500e3cebdd7451f7a8396246380f65763bb61aad63043a4b02955e0",
+     "cover_18_7_3_40.txt": "fb64ea147a2f27f84053336ce55803d5226166a66500c8b107790a55288944b9",
+     "cover_18_7_3_41.txt": "757d3922e0d24394488f7dc33498beb2da200e69ae2c46f0ac3813e6f3ee22e2",
+     "cover_18_7_3_42.txt": "999bf2da1ec5931f31993c2aac728a3369d3dbe3340f8876f25487804aa87efd"
+    },
+    "near": {
+     "near_18_7_3_32_w0_u2.txt": "022446d6169728635120b19921b265b1ab83806c5fa11492411d352d547bd7b0"
+    }
+   },
+   "wls_forget": {
+    "exit": 3,
+    "traj": [
+     "3ab1a92bbdbf2866"
+    ],
+    "steps": [
+     200000
+    ],
+    "smallest": 33,
+    "covers": {
+     "cover_18_7_3_33.txt": "379be5dc9117660091f185c3f79184ac96a9ed92651f9c9208f8006a434ca161",
+     "cover_18_7_3_34.txt": "7f4432aff930647d3da0f6446632f91e991f8e431eb4b58463c0f663658d5284",
+     "cover_18_7_3_35.txt": "a0edd1e50c75105095b20c1d6654e13592c7d5b09793c7894eff4baf56c5288c",
+     "cover_18_7_3_36.txt": "395f42d021691906da60315b0219906f642aea3be91591e1c0cac4034f94a545",
+     "cover_18_7_3_37.txt": "c8552370b25c9e701b54055043a646b5c586d8149672ef0ae9cf84fdf5fb1caa",
+     "cover_18_7_3_38.txt": "14879283d3c444528c4c38ddfacb1f0f66a1373c0a64c96947f86178274ed453",
+     "cover_18_7_3_39.txt": "1e7f0537033ebe547365af882309c80f0e2ecb32055684c46909e5d38a9a6c68",
+     "cover_18_7_3_40.txt": "11f7f46a886c94fd2492f88bcce6fc1e617125ef2a98dc1c8aaad8871b180ca3",
+     "cover_18_7_3_41.txt": "f68ffe58226e3db6618a0963c0e0e141ecbd97d99d86a4d4f59ddcfcd23d3842",
+     "cover_18_7_3_42.txt": "952317befea5c480006b7807b00349b1156f1774d1642d587b689ddfd17fe24b"
+    },
+    "near": {
+     "near_18_7_3_32_w0_u6.txt": "b5b45017aa9af250c5486b0e459217dcfd258116a8b989d7eaf16f8addc041dd"
+    }
+   },
+   "sa_t3": {
+    "exit": 3,
+    "traj": [
+     "e754710a3b6dccd9"
+    ],
+    "steps": [
+     300000
+    ],
+    "smallest": 0,
+    "covers": {},
+    "near": {
+     "near_18_7_3_42_w0_u12.txt": "d4ab6c5ca7219b4ebbedd187e33045c7dc902f514dbdd4ce12c4af66494b0f42"
+    }
+   },
+   "sa_t2": {
+    "exit": 3,
+    "traj": [
+     "c3979a2478827b78"
+    ],
+    "steps": [
+     100000
+    ],
+    "smallest": 0,
+    "covers": {},
+    "near": {
+     "near_13_4_2_16_w0_u3.txt": "7abc110ff5f6539f5dd031483ff2207b3ee1712392e5d7f9f04efd82e4c49c83"
+    }
+   }
+  }
+ }
+}
