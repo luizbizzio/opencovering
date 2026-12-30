@@ -12,7 +12,7 @@ on:
   push:
     branches: [main]
     paths: [".github/workflows/release-files.yml", "src/**", "cmake/**", "CMakeLists.txt", "tests/verification/**", "tests/data/seed_57_13.txt",
-            "tools/report.py", "LICENSE", "LICENSES/**", "NOTICE.md", "ATTRIBUTION.md", "README.md", "CHANGELOG.md", "CITATION.cff"]
+            "tools/report.py", "starts/**", "LICENSE", "LICENSES/**", "NOTICE.md", "ATTRIBUTION.md", "README.md", "CHANGELOG.md", "CITATION.cff"]
 
 permissions:
   contents: read
@@ -39,11 +39,12 @@ jobs:
           cmd /c "call `"$vs\VC\Auxiliary\Build\vcvars64.bat`" >nul && cmake -S . -B `"$b`" -G `"NMake Makefiles`" -DCMAKE_BUILD_TYPE=Release && cmake --build `"$b`""
           if ($LASTEXITCODE) { exit 1 }
           $d = Join-Path $env:RUNNER_TEMP "pack\$name"
-          New-Item -ItemType Directory -Force "$d\verification", "$d\data", "$d\tools" | Out-Null
+          New-Item -ItemType Directory -Force "$d\verification", "$d\data", "$d\tools", "$d\starts" | Out-Null
           Copy-Item "$b\opencovering.exe", "$b\opencovering_fast.exe", LICENSE, NOTICE.md, ATTRIBUTION.md, README.md, CHANGELOG.md, CITATION.cff $d
           Copy-Item -Recurse LICENSES "$d\LICENSES"
           Copy-Item tests\verification\*.py "$d\verification"
           Copy-Item tools\report.py "$d\tools"
+          Copy-Item starts\make_starts.py, starts\m2gen.py, starts\README.md "$d\starts"
           Copy-Item tests\data\seed_57_13.txt "$d\data"
           @(
             "seed_57_13.txt: a covering C(57,13,3) with 155 blocks by Luiz Bizzio, unchanged. First published in covering-designs as",
@@ -86,6 +87,24 @@ jobs:
             python -I -B tools\report.py $r --html --out "$r.html"
             if ($LASTEXITCODE -ne 0) { exit 1 }
           }
+      - name: The start generator from the packed files, with numpy and numba in a virtual environment
+        shell: pwsh
+        run: |
+          $p = (Get-ChildItem -Recurse (Join-Path $env:RUNNER_TEMP "unpacked") -Filter opencovering_fast.exe).FullName
+          Set-Location (Split-Path $p)
+          python -m venv venv
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          venv\Scripts\python -m pip install --quiet numpy numba
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          venv\Scripts\python -c "import numpy, numba, sys; print(sys.version.split()[0], numpy.__version__, numba.__version__)"
+          venv\Scripts\python -X utf8 -B starts\make_starts.py 4 38 11 0 demo 1 50 starts38
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          .\opencovering_fast.exe search --v 38 --k 11 --t 3 --child starts38\start_0.txt --target 75 --lowest-target 75 --seconds 120 --threads 2 --seed 1 --dir run4 --screen plain | Out-Null
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          python -I -B verification\verify.py 38 11 3 run4\cover_38_11_3_75.txt --blocks 75
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          python -I -B verification\check_pairs.py 38 11 run4\cover_38_11_3_75.txt
+          if ($LASTEXITCODE -ne 0) { exit 1 }
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9   # v7.0.2
         with:
           name: release-files-windows
@@ -115,11 +134,12 @@ jobs:
             case "$needed" in *libstdc++*|*libgcc_s*) echo "libstdc++ or libgcc is not linked in"; exit 1;; esac
             echo "newest glibc symbol: $(objdump -T "$p" | grep -o 'GLIBC_[0-9.]*' | sort -uV | tail -1)"
           done
-          mkdir -p "$d/verification" "$d/data" "$d/tools" "$o"
+          mkdir -p "$d/verification" "$d/data" "$d/tools" "$d/starts" "$o"
           cp "$b/opencovering" "$b/opencovering_fast" LICENSE NOTICE.md ATTRIBUTION.md README.md CHANGELOG.md CITATION.cff "$d/"
           cp -r LICENSES "$d/LICENSES"
           cp tests/verification/*.py "$d/verification/"
           cp tools/report.py "$d/tools/"
+          cp starts/make_starts.py starts/m2gen.py starts/README.md "$d/starts/"
           cp tests/data/seed_57_13.txt "$d/data/"
           printf '%s\n' \
             'seed_57_13.txt: a covering C(57,13,3) with 155 blocks by Luiz Bizzio, unchanged. First published in covering-designs as' \
@@ -171,3 +191,13 @@ jobs:
           bash -e printed.sh
           ./opencovering_fast search --v 13 --k 4 --t 2 --target 13 --lowest-target 13 --init random --start 16 --algo sa --max-steps 300000 --seed 3 --threads 2 --dir sa --screen plain > /dev/null || [ $? = 3 ]
           for r in c13 run2 sa; do python3 -I -B tools/report.py "$r" --out "$r.md"; python3 -I -B tools/report.py "$r" --html --out "$r.html"; done
+      - name: The start generator from the unpacked files, with numpy and numba in a virtual environment
+        run: |
+          cd "$(dirname "$(find "$RUNNER_TEMP/unpacked" -name opencovering_fast -type f)")"
+          python3 -m venv venv || { sudo apt-get update -qq && sudo apt-get install -y -qq python3-venv && python3 -m venv venv; }
+          venv/bin/python -m pip install --quiet numpy numba
+          venv/bin/python -c "import numpy, numba, sys; print(sys.version.split()[0], numpy.__version__, numba.__version__)"
+          venv/bin/python -X utf8 -B starts/make_starts.py 4 38 11 0 demo 1 50 starts38
+          ./opencovering_fast search --v 38 --k 11 --t 3 --child starts38/start_0.txt --target 75 --lowest-target 75 --seconds 120 --threads 2 --seed 1 --dir run4 --screen plain > /dev/null
+          python3 -I -B verification/verify.py 38 11 3 run4/cover_38_11_3_75.txt --blocks 75
+          python3 -I -B verification/check_pairs.py 38 11 run4/cover_38_11_3_75.txt

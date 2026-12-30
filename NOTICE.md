@@ -30,7 +30,9 @@ the GPL point to this section in their first lines.
 | `tests/data/seed_57_13.txt`, `seed_65_17.txt`, `seed_76_17.txt` | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) | Coverings by Luiz Bizzio, unchanged, first published in covering-designs as `seeds/v1.1/seed_57_13.txt`, `seed_65_17.txt` and `seed_76_17.txt` (tag v1.3.0, <https://github.com/luizbizzio/covering-designs/tree/v1.3.0/seeds/v1.1>) |
 | `CODE_OF_CONDUCT.md` | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) | Adapted from the [Contributor Covenant](https://www.contributor-covenant.org), version 2.0, which is under CC BY 4.0; the file keeps its attribution. Changes: its contact method is filled in |
 
-Everything else is under GPL-3.0-or-later.
+Everything else is under GPL-3.0-or-later. This includes the start generator, `starts/make_starts.py` and `starts/m2gen.py`, by Luiz
+Bizzio, which are also in the release files. `m2gen.py` has no licence lines of its own: it is an unchanged copy of a file of the author's
+research, and `make_starts.py` checks its SHA-256 before every use, so it cannot get them. This notice covers it.
 
 ## Runtime libraries in the release files
 

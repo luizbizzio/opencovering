@@ -36,6 +36,8 @@ A port of WLS2 exists in the author's research records (not public). It is deriv
 
 The imported source files include only headers of the C++ standard library, of the compiler and of the Windows system, and each other.
 
+**The start generator** (`starts/make_starts.py` and `starts/m2gen.py`, in the repository and in the release files) is not part of the engine. The planes of a projective space cover all triples of its points, a classical finite-geometry covering; deleting points and filling up the planes follows the induced coverings of D. M. Gordon, G. Kuperberg and O. Patashnik, *New constructions for covering designs*, J. Combin. Des. 3 (1995) 269–284, Sections III and IV. The copies of points (0, 1 or 2 per point), the annealing and the repair of the weights come from the author's research; no code of others is used. It needs numpy and numba, which are not part of OpenCovering and are not in the release files.
+
 ## 3. Files that are already public
 
 | Files | Published in | Terms there |
@@ -68,6 +70,8 @@ Parts of this software were written with AI coding tools, listed by role below. 
 | Rework of the engine after the import, up to version 0.1.0: all its changes, its tests, documents and results | Claude (Anthropic) |
 | Four independent reviews of that rework, two at each of two points of the work. The texts are kept in the private archive of the program ([docs/HISTORY.md](https://github.com/luizbizzio/opencovering/blob/main/docs/HISTORY.md)) | Astra |
 | Check of the review findings, of the last corrections and of the commit of version 0.1.0 | The AI reviewer of this project. The records here do not name its model |
+| `starts/m2gen.py` | Claude Opus 5.5, as its first line says |
+| `starts/make_starts.py` | Claude (Anthropic); its changes for the release files (2026-12-30) by Claude Opus 5.5 |
 
 **Only AI systems reviewed the program,** and their reviews are not peer review. **No human review of the program is recorded.** The review texts are kept in the private archive ([docs/HISTORY.md](https://github.com/luizbizzio/opencovering/blob/main/docs/HISTORY.md)).
 

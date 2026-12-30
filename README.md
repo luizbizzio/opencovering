@@ -36,7 +36,7 @@ A covering proves an upper bound only. All 17, and the coverings that came from 
 
 ## Quick start
 
-A [release](https://github.com/luizbizzio/opencovering/releases) has `opencovering-1.0.0-windows-x86_64.zip` (Windows 11 and Windows Server 2022 tested) and `opencovering-1.0.0-linux-x86_64.tar.gz` (glibc 2.35 or later; Ubuntu 22.04, 24.04 and 26.04 tested), each with a `.sha256` file. They hold the programs `opencovering_fast` (for searches) and `opencovering` (without optimizations), the verifiers in `verification/`, a starting file in `data/`, `tools/report.py` and the licence files. The processor needs AVX2 (x86-64-v3); the verifiers need Python 3.8 or later. **The Windows program is not signed,** so Windows may show a warning; compare the SHA-256 first.
+A [release](https://github.com/luizbizzio/opencovering/releases) has `opencovering-1.0.0-windows-x86_64.zip` (Windows 11 and Windows Server 2022 tested) and `opencovering-1.0.0-linux-x86_64.tar.gz` (glibc 2.35 or later; Ubuntu 22.04, 24.04 and 26.04 tested), each with a `.sha256` file. They hold the programs `opencovering_fast` (for searches) and `opencovering` (without optimizations), the verifiers in `verification/`, a starting file in `data/`, the start generator in `starts/`, `tools/report.py` and the licence files. The processor needs AVX2 (x86-64-v3); the verifiers need Python 3.8 or later. **The Windows program is not signed,** so Windows may show a warning; compare the SHA-256 first.
 
 **Windows** (PowerShell, in the folder of the download; the first command must print `True`):
 
@@ -86,11 +86,26 @@ C(57,13,3) from a structured start with 155 blocks (`data/seed_57_13.txt`) down 
 .\opencovering_fast.exe search --v 57 --k 13 --t 3 --child data\seed_57_13.txt --target 136 --lowest-target 136 --seconds 120 --threads 4 --seed 1 --dir run3
 ```
 
-**Make a start** for t = 3 with `starts/make_starts.py` of the repository (not in the release packages; it needs Python with numpy and numba, see [starts/README.md](https://github.com/luizbizzio/opencovering/blob/main/starts/README.md)). It gives the points of PG(3,q), q = 4 or 5, weights so that v points remain, and fills up the planes to k points. For C(38,11,3) this gave a start with 85 blocks, and the search went from it to 75 blocks in less than a second, where 107 random blocks had given no covering in 10 minutes. Other versions of numpy or numba can give another file. Linux commands, in the repository folder; `<BUILD>` is the build folder of [docs/BUILD.md](https://github.com/luizbizzio/opencovering/blob/main/docs/BUILD.md):
+**Make a start** for t = 3 with `starts/make_starts.py`, in the release packages and in the repository. It gives the points of PG(3,q), q = 4 or 5, weights so that v points remain, and fills up the planes to k points. It needs Python with numpy and numba; the commands below put them in a virtual environment `venv` in the folder of the package. For C(38,11,3) this gave a start with 85 blocks, and the search went from it to 75 blocks in less than a second, where 107 random blocks had given no covering in 10 minutes. Other versions of numpy or numba can give another file. How to choose the values: [starts/README.md](https://github.com/luizbizzio/opencovering/blob/main/starts/README.md).
 
-```text
-python3 -X utf8 -B starts/make_starts.py 4 38 11 0 demo 1 50 starts38
-<BUILD>/opencovering_fast search --v 38 --k 11 --t 3 --child starts38/start_0.txt --target 75 --lowest-target 75 --seconds 120 --threads 4 --seed 1 --dir run4
+```powershell
+python -m venv venv
+venv\Scripts\python -m pip install numpy numba
+venv\Scripts\python -X utf8 -B starts\make_starts.py 4 38 11 0 demo 1 50 starts38
+.\opencovering_fast.exe search --v 38 --k 11 --t 3 --child starts38\start_0.txt --target 75 --lowest-target 75 --seconds 120 --threads 4 --seed 1 --dir run4
+python -I -B verification\verify.py 38 11 3 run4\cover_38_11_3_75.txt --blocks 75
+python -I -B verification\check_pairs.py 38 11 run4\cover_38_11_3_75.txt
+```
+
+On Linux (on Debian and Ubuntu, `python3 -m venv` needs the package `python3-venv`):
+
+```sh
+python3 -m venv venv
+venv/bin/python -m pip install numpy numba
+venv/bin/python -X utf8 -B starts/make_starts.py 4 38 11 0 demo 1 50 starts38
+./opencovering_fast search --v 38 --k 11 --t 3 --child starts38/start_0.txt --target 75 --lowest-target 75 --seconds 120 --threads 4 --seed 1 --dir run4
+python3 -I -B verification/verify.py 38 11 3 run4/cover_38_11_3_75.txt --blocks 75
+python3 -I -B verification/check_pairs.py 38 11 run4/cover_38_11_3_75.txt
 ```
 
 | Option | Meaning |

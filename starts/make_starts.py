@@ -5,9 +5,10 @@
 
   python -X utf8 -B make_starts.py Q V K M2 PREFIX COUNT TRIES NEW_FOLDER
 
+Run it from the repository or from the folder of a release package; it finds the verifiers in tests/verification or verification.
 Q 4 or 5. M2: number of doubled points, or "free" for the free generator. Try i has the seed text "PREFIX-Q-V-K-ARM-M2-i", from which all random numbers
 follow. It ends after COUNT coverings or TRIES tries. For each covering NEW_FOLDER gets start_<i>.txt, and records.jsonl gets one line for every try.
-Needs numpy and numba. The mathematics is in m2gen.py, an unchanged copy, see README.md."""
+Needs numpy and numba. The mathematics is in m2gen.py, an unchanged copy. How to choose the values: README.md."""
 import hashlib
 import importlib.util
 import json
@@ -47,9 +48,16 @@ def one(m, q, v, k, m2, seed):
     return w, text, {**info, **m.features(q, w, v, k)}
 
 
+def verifiers():
+    """The folder of the two verifiers: tests/verification in the repository, verification in a release package."""
+    for d in (HERE.parent / "tests" / "verification", HERE.parent / "verification"):
+        if (d / "verify.py").is_file() and (d / "check_pairs.py").is_file(): return d
+    raise SystemExit(f"ERROR: verify.py and check_pairs.py are neither in {HERE.parent / 'tests' / 'verification'} nor in {HERE.parent / 'verification'}")
+
+
 def verified(path, v, k):
-    """The answers of the two verifiers of this repository."""
-    d = HERE.parent / "tests" / "verification"
+    """The answers of the two verifiers."""
+    d = verifiers()
     n = len(Path(path).read_text(encoding="ascii").splitlines())
     a = [subprocess.run([sys.executable, "-I", "-B", str(d / x[0]), *map(str, x[1:])], capture_output=True, text=True).stdout.strip().splitlines()[-1:] for x in
          (("verify.py", v, k, 3, path, "--blocks", n), ("check_pairs.py", v, k, path))]
@@ -76,7 +84,12 @@ def main(argv):
     values, why = checked(argv)
     if values is None: print(f"ERROR: {why}", file=sys.stderr); return 2
     q, v, k, m2, prefix, count, tries, out = values
+    missing = [x for x in ("numpy", "numba") if importlib.util.find_spec(x) is None]
+    if missing:
+        print(f"ERROR: make_starts.py needs numpy and numba ({' and '.join(missing)} missing). Install them with: {sys.executable} -m pip install numpy numba", file=sys.stderr)
+        return 2
     import numba, numpy
+    verifiers()
     out.mkdir(parents=True)
     m, made = generator(), 0
     for i in range(tries):
@@ -94,7 +107,23 @@ def main(argv):
         r.update(source=SOURCE, source_sha256=SOURCE_SHA256, program_sha256=sha(__file__), python=platform.python_version(), numpy=numpy.__version__, numba=numba.__version__)
         with open(out / "records.jsonl", "a", encoding="utf-8", newline="\n") as f: f.write(json.dumps(r) + "\n")
     print(f"{made} starting coverings of ({v},{k}) in {out}")
+    if made < count:
+        for line in hints(q, v, k, m2, count, tries, made): print(line)
     return 0 if made == count else 3
+
+
+def hints(q, v, k, m2, count, tries, made):
+    """What to try when fewer coverings than COUNT were made."""
+    points, other = q ** 3 + q ** 2 + q + 1, 9 - q
+    low = max(0, v - points)
+    out = [f"Only {made} of {count} in {tries} tries. Try:"]
+    if m2 is not None and m2 < low:
+        out.append(f"  M2 = {m2} cannot work: V copies on the {points} points of PG(3,{q}) need at least V - {points} = {low} doubled points; use M2 >= {low}")
+    out.append(f"  more TRIES than {tries}")
+    out.append(f"  another M2 (from {low} to {v // 2}), or free" if m2 is not None else f"  a fixed M2 (from {low} to {v // 2}) instead of free")
+    if 3 <= k <= v <= 2 * (other ** 3 + other ** 2 + other + 1): out.append(f"  Q = {other}")
+    out.append(f"  a larger K than {k}: every plane must hold at most K copies")
+    return out
 
 
 if __name__ == "__main__": sys.exit(main(sys.argv[1:]))
