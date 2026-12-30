@@ -24,7 +24,7 @@ python -X utf8 -B starts/make_starts.py <Q> <V> <K> <M2 or free> <PREFIX> <COUNT
 
 **Test on 2026-12-26: PASS,** with `test_starts.py`, which compares with stored results of the research records; both stay in the private archive ([docs/HISTORY.md](https://github.com/luizbizzio/opencovering/blob/main/docs/HISTORY.md)). All stored tries of eight cells were made again: 282 coverings, equal byte by byte, and 56 failures, which failed again. Cells: (36,11), (58,16), (60,14), (60,17), (61,14), (63,15), (67,16), (73,17). Python 3.13.17, numpy 2.4.2, numba 0.64.0, one computer.
 
-**Install numpy and numba** in a virtual environment, so that nothing else changes. Windows: `python -m venv venv`, then `venv\Scripts\python -m pip install numpy numba`, and run the generator with `venv\Scripts\python`. Linux: `python3 -m venv venv`, then `venv/bin/python -m pip install numpy numba`, and run it with `venv/bin/python`; on Debian and Ubuntu `python3 -m venv` needs the package `python3-venv` (the message of Python names the exact package). Without numpy or numba the program prints one line with the command to install them and ends with exit code 2.
+**Install numpy and numba** in a virtual environment, so that nothing else changes; the commands of the main README make it as `venv` in the folder of the package. Windows: `python -m venv venv`, then `venv\Scripts\python -m pip install numpy numba`, and run the generator with `venv\Scripts\python`. Linux: `python3 -m venv venv`, then `venv/bin/python -m pip install numpy numba`, and run it with `venv/bin/python`; on Debian and Ubuntu `python3 -m venv` needs the package `python3-venv` (the message of Python names the exact package). Without numpy or numba the program prints one line with the command to install them and ends with exit code 2.
 
 ## How to choose the values
 
@@ -34,6 +34,8 @@ python -X utf8 -B starts/make_starts.py <Q> <V> <K> <M2 or free> <PREFIX> <COUNT
 - **When fewer than COUNT are made,** the program says what to try: more TRIES, another M2 or `free`, the other Q, or a larger K, and it ends with exit code 3.
 
 **Tested example** (2026-12-30, Python 3.13.17, numpy 2.4.2, numba 0.64.0, Windows, from the repository): C(100,27,3) with Q = 4 needs M2 ≥ 100 − 85 = 15. `make_starts.py 4 100 27 15 demo 2 10 starts100` made 2 coverings with 85 blocks in the first 2 tries, in about 3 seconds. With M2 = 5 it made none and printed that M2 must be at least 15; with K = 25 it made none in 10 tries and printed what to try. With Q = 5, V = 100, K = 21 and M2 = 0 it made 2 coverings with 155 blocks in 4 tries.
+
+**Example of the main README,** for C(38,11,3): `make_starts.py 4 38 11 0 demo 1 50 starts38` gives a start with 85 blocks, and the search goes from it to 75 blocks in less than a second, where 107 random blocks had given no covering in 10 minutes (a test with 8 workers and two seeds). The start file had the same SHA-256 with numpy 2.4.2 and numba 0.64.0 (Python 3.13, Windows, from the repository) and with numpy 2.5.5 and numba 0.68.1 (Python 3.13 on Windows and Python 3.14 on Ubuntu 26.04 in WSL 2, from the release packages).
 
 **Limits**
 

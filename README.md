@@ -2,14 +2,15 @@
 
 [![tests](https://github.com/luizbizzio/opencovering/actions/workflows/tests.yml/badge.svg)](https://github.com/luizbizzio/opencovering/actions/workflows/tests.yml)
 [![licence: GPL-3.0-or-later](https://img.shields.io/badge/licence-GPL--3.0--or--later-blue)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25773350.svg)](https://doi.org/10.5281/zenodo.25773350)
 
-OpenCovering is a search program for covering designs C(v,k,t) with t = 2 or 3, for Windows and Linux. It looks for coverings with few blocks and writes every result to a file that you can check. An earlier version of it found 17 coverings that were published in [covering-designs](https://github.com/luizbizzio/covering-designs), and each of them can be checked with separate verifiers that share no code with the search.
+OpenCovering is a search program for covering designs C(v,k,t) with t = 2 or 3, for Windows and Linux. A covering design C(v,k,t) is a set of blocks, subsets of size k of v points, such that every subset of t points lies in at least one block; the question is how few blocks are enough. OpenCovering looks for coverings with few blocks and writes every result to a file that you can check. An earlier version of it found 17 coverings that were published in [covering-designs](https://github.com/luizbizzio/covering-designs), and each of them can be checked with separate verifiers that share no code with the search.
 
 ![The live screen of OpenCovering: a search for C(18,7,3) with the target 32 and 8 workers, after 15 seconds](https://raw.githubusercontent.com/luizbizzio/opencovering/main/docs/images/screen.png)
 
 [Download](https://github.com/luizbizzio/opencovering/releases) · [Quick start](#quick-start) · [Results](#what-it-has-found) · [Documentation](https://github.com/luizbizzio/opencovering/blob/main/docs/USAGE.md)
 
-A covering design C(v,k,t) is a set of blocks, subsets of size k of v points, such that every subset of t points lies in at least one block. The question is how few blocks are enough. OpenCovering starts from a covering or from random blocks, removes a block, moves points until every t-subset is covered again, and repeats. Up to version 0.1.0 it was called CovSearch. Changes: [CHANGELOG.md](CHANGELOG.md).
+OpenCovering starts from a covering or from random blocks, removes a block, moves points until every t-subset is covered again, and repeats. Up to version 0.1.0 it was called CovSearch. Changes: [CHANGELOG.md](CHANGELOG.md).
 
 ## What it has found
 
@@ -86,7 +87,7 @@ C(57,13,3) from a structured start with 155 blocks (`data/seed_57_13.txt`) down 
 .\opencovering_fast.exe search --v 57 --k 13 --t 3 --child data\seed_57_13.txt --target 136 --lowest-target 136 --seconds 120 --threads 4 --seed 1 --dir run3
 ```
 
-**Make a start** for t = 3 with `starts/make_starts.py`, in the release packages and in the repository. It gives the points of PG(3,q), q = 4 or 5, weights so that v points remain, and fills up the planes to k points. It needs Python with numpy and numba; the commands below put them in a virtual environment `venv` in the folder of the package. For C(38,11,3) this gave a start with 85 blocks, and the search went from it to 75 blocks in less than a second, where 107 random blocks had given no covering in 10 minutes. Other versions of numpy or numba can give another file. How to choose the values: [starts/README.md](https://github.com/luizbizzio/opencovering/blob/main/starts/README.md).
+**Make a start** for t = 3 with `starts/make_starts.py`, which is in the release packages. It needs numpy and numba; the commands below put them in a virtual environment. For C(38,11,3) they make a start with 85 blocks and search from it down to 75 blocks. Details, and how to choose the values: [starts/README.md](https://github.com/luizbizzio/opencovering/blob/main/starts/README.md).
 
 ```powershell
 python -m venv venv
@@ -97,7 +98,7 @@ python -I -B verification\verify.py 38 11 3 run4\cover_38_11_3_75.txt --blocks 7
 python -I -B verification\check_pairs.py 38 11 run4\cover_38_11_3_75.txt
 ```
 
-On Linux (on Debian and Ubuntu, `python3 -m venv` needs the package `python3-venv`):
+On Linux:
 
 ```sh
 python3 -m venv venv
@@ -138,7 +139,7 @@ python3 -I -B verification/check_t2.py V K FILE         # t = 2
 - **A covering proves an upper bound only.** A search that finds nothing proves nothing: it does not show that a smaller covering does not exist.
 - **Cells and processor:** t = 2 or 3, t < k < v < 128, k ≤ 32; t ≥ 4 is not supported in this version. x86-64 with AVX2 only.
 - **The start matters most:** from random blocks the search is good for small cells; middle and large cells need a structured start (see [Search your own case](#search-your-own-case)).
-- **Tested** on one computer (Intel Core Ultra 9 285H, Windows 11 and Ubuntu 26.04 in WSL 2) and on the runners of GitHub Actions (Windows Server 2022, Ubuntu 22.04 and 24.04): [tests/reference/README.md](https://github.com/luizbizzio/opencovering/blob/main/tests/reference/README.md).
+- **Tested** on one computer (Intel Core Ultra 9 285H, Windows 11 and Ubuntu 26.04 in WSL 2) and on the runners of GitHub Actions (Windows Server 2022 and Ubuntu 24.04; the release packages also on Ubuntu 22.04, 24.04 and 26.04): [tests/reference/README.md](https://github.com/luizbizzio/opencovering/blob/main/tests/reference/README.md).
 - **Not tested:** macOS, ARM, a processor without AVX2, Linux systems older than Ubuntu 22.04; the speed of 1.0.0 was not measured.
 - **After an end by force** events can appear twice in the log; stop with Ctrl+C.
 - **More limits** in [docs/USAGE.md](https://github.com/luizbizzio/opencovering/blob/main/docs/USAGE.md), section 5.
@@ -163,4 +164,4 @@ Copyright (C) 2026 Luiz Bizzio. **OpenCovering is free software under the GNU Ge
 
 ## Citation
 
-If you use OpenCovering, or publish a covering found with it, please cite it as given in [CITATION.cff](CITATION.cff).
+If you use OpenCovering, or publish a covering found with it, please cite it as given in [CITATION.cff](CITATION.cff). DOI of version 1.0.0: [10.5281/zenodo.25773350](https://doi.org/10.5281/zenodo.25773350).

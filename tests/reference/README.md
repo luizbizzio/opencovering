@@ -37,6 +37,6 @@ On 2026-12-29, on the program sources of this repository (`source_tree_hash` `04
 | The portable tests | 0 failed, 43 passed, 9 skipped | 0 failed, 51 passed, 9 skipped | 0 failed, 51 passed, 9 skipped |
 | The commands of the README, from release files packed on this computer | passed | passed (GCC build) | not run |
 
-On Windows also the tests of the development steps (31 groups), a review group of the driver and three screen tests: all passed. One group, 6b, failed once while the other groups ran at the same time (one worker had not moved before the stop) and passed when it ran alone. GitHub Actions on archive commit `22f6a16`: the workflows `tests` and `release-files` passed.
+On Windows also the tests of the development steps (31 groups), a review group of the driver and three screen tests: all passed. One group, 6b, failed once while the other groups ran at the same time (one worker had not moved before the stop) and passed when it ran alone. GitHub Actions on archive commit `22f6a16`: the workflows `tests` (Windows Server 2022 and Ubuntu 24.04) and `release-files` passed; `release-files` built the release files on Windows Server 2022 and Ubuntu 22.04 and tested the unpacked Linux files on Ubuntu 22.04, 24.04 and 26.04.
 
 The reports of these tests, of the development steps and of the earlier versions stay in the private archive.
