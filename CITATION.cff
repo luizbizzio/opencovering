@@ -10,7 +10,9 @@ authors:
 repository-code: "https://github.com/luizbizzio/opencovering"
 url: "https://github.com/luizbizzio/opencovering"
 license: GPL-3.0-or-later
-# To add on the day of the release, and only then: version, date-released, doi.
+version: "1.0.0"
+date-released: "2026-12-30"
+# date-released is the day of the release on GitHub (UTC). No DOI yet; add it here when there is one.
 keywords:
   - covering design
   - covering number
