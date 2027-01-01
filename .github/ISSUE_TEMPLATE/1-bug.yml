@@ -1,0 +1,33 @@
+name: Something is not working
+description: A bug, an error or a wrong result.
+labels:
+  - bug
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected and what happened instead. Screenshots help.
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Full command, with the seed
+      description: If the build failed, write the build command.
+      placeholder: opencovering_fast search --v 13 --k 4 --t 2 --target 13 --lowest-target 13 --init random --start
+        16 --max-steps 40000 --seed 77 --threads 1 --dir run1
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Version, system and processor
+      placeholder: 1.0.0, Windows 11, Ryzen 7 9700X
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: log.jsonl
+      description: Optional. It can hold folder names of your computer, so read it first.
